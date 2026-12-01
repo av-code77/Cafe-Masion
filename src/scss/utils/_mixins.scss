@@ -1,0 +1,158 @@
+@use "sass:map";
+@use "./variables";
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+}
+
+@mixin btn-base() {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-family: inherit;
+  font-weight: 400;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease;
+}
+
+@mixin base-card {
+  padding:24px 16px;
+  border-radius: variables.$radius-md;
+  background-color: variables.$color-white;
+  text-align: justify;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: variables.$shadow-md;
+}
+
+@mixin input-base(
+  $border-color: variables.$color-border,
+  $focus-color: variables.$color-primary
+) {
+  padding: variables.$space-2 variables.$space-4;
+  border: 1px solid $border-color;
+  border-radius: variables.$radius-md; // Привели к единой системе скруглений
+  outline: none;
+  background-color: variables.$gray-300;
+  color: variables.$color-text;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: variables.$transition-base;
+
+  &::placeholder {
+    color: variables.$gray-400;
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: darken($border-color, 10%);
+  }
+
+  &:focus {
+    border-color: $focus-color;
+    box-shadow: 0 0 0 4px rgba($focus-color, 0.15);
+  }
+
+  &:disabled {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+@mixin flex($justify: flex-start, $align: center, $wrap: nowrap, $gap: 0) {
+  display: flex;
+  flex-wrap: $wrap;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin square($size) {
+  width: $size;
+  height: $size;
+}
+$breakpoints: (
+  "sm": 576px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+  "xxl": 1440px,
+);
+
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (max-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Неизвестный брейкпоинт: `#{$breakpoint}`.";
+  }
+}
+
+@mixin grid($columns: 1, $gap: 0) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin custom-scrollbar(
+  $width: 8px,
+  $thumb-color: variables.$gray-300,
+  $track-color: transparent
+) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: calc($width / 2);
+    background: $thumb-color;
+
+    &:hover {
+      background: darken($thumb-color, 15%);
+    }
+  }
+}
+
+@mixin bg-cover($url) {
+  background-image: url($url);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}

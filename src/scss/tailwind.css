@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-btnBrown: #713e2f;
+  --color-textBrown: #a65e42;
+  --color-textBrownLower: #c09d93;
+  --color-alert: #f0e8dc;
+  --color-footer: #34251f;
+  --color-page: #faf6f0;
+  --color-bgIcon: #f0e8dd;
+}
+
+@layer components {
+  .maxWidth {
+    @apply mx-auto w-full max-w-[1250px] px-4 sm:px-6 lg:px-8;
+  }
+  .pBlock {
+    @apply pt-24 pb-12 sm:pt-28 lg:pt-[120px] lg:pb-24;
+  }
+  .mTop {
+    @apply mt-[60px] md:mt-[80px] lg:mt-[100px];
+  }
+
+  .btnSort {
+    @apply cursor-pointer rounded-[30px] border border-[#E3D8CC] bg-transparent px-[32px] py-[12px] text-[16px] text-[#5C504A] transition-all duration-300 hover:-translate-y-[2px] hover:border-[#713F2E] hover:text-[#713F2E] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A55D42] active:translate-y-0 active:scale-95;
+  }
+
+  .btnSort.active {
+    @apply border-[#713F2E] bg-[#713F2E] text-white hover:bg-[#5A3124] hover:text-white;
+  }
+}
