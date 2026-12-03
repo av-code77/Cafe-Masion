@@ -28,7 +28,7 @@ const Header = () => {
         >
           <Coffee className="text-btnBrown" />
           <span>
-            café maison<span className="text-btnBrown">.</span>
+            café Erbutaecv Chehron!<span className="text-btnBrown"></span>
           </span>
         </div>
 
